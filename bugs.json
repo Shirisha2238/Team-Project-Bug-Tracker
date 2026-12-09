@@ -1,0 +1,52 @@
+[
+    {
+        "id": 1,
+        "title": "login page error",
+        "description": "user unable to login",
+        "owner": "shirisha",
+        "severity": "High",
+        "status": "Open",
+        "created_at": "2026-12-08",
+        "resolved_at": ""
+    },
+    {
+        "id": 2,
+        "title": "page loading issue",
+        "description": "dashboard takes to much",
+        "owner": "sravani",
+        "severity": "High",
+        "status": "In Progress",
+        "created_at": "2026-12-08",
+        "resolved_at": ""
+    },
+    {
+        "id": 3,
+        "title": "button not working",
+        "description": "submit button is not responding",
+        "owner": "prakash",
+        "severity": "Medium",
+        "status": "Resolved",
+        "created_at": "2026-12-08",
+        "resolved_at": "2026-12-08"
+    },
+    {
+        "id": 4,
+        "title": "image not displaying",
+        "description": "imagesare not visible on the home page",
+        "owner": "manuu",
+        "severity": "Low",
+        "status": "Open",
+        "created_at": "2026-12-08",
+        "resolved_at": ""
+    },
+    {
+        "id": 5,
+        "title": "data saving error",
+        "description": "user data is not saved properly",
+        "owner": "siri",
+        "severity": "High",
+        "status": "In Progress",
+        "created_at": "2026-12-08",
+        "resolved_at": ""
+    }
+]
