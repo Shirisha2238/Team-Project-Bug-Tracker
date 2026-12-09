@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Add Bug | Bug Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">NEW ISSUE</p><h1>Add a Bug</h1><p class="muted">Enter the details below to add a bug to your tracker.</p></div></div>
+<section class="panel form-panel">
+<form method="POST">
+  <label>Bug Title *</label><input name="title" placeholder="Example: Login button not working" required>
+  <label>Description</label><textarea name="description" rows="4" placeholder="Describe the issue..."></textarea>
+  <label>Assigned Owner *</label><input name="owner" placeholder="Enter team member name" required>
+  <label>Severity</label><select name="severity"><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+  <div class="form-actions"><a class="btn light" href="{{ url_for('bugs') }}">Cancel</a><button class="btn">Save Bug</button></div>
+</form>
+</section>
+{% endblock %}
