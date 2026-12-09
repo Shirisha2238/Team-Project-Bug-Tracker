@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Bug Tracker{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">OVERVIEW</p><h1>Project Dashboard</h1><p class="muted">Track issues, monitor progress, and keep your project healthy.</p></div>
+  <a class="btn" href="{{ url_for('add_bug') }}">＋ Add New Bug</a>
+</div>
+<section class="stats">
+  <div class="stat-card"><span>Total Bugs</span><strong>{{ total }}</strong><small>All reported issues</small></div>
+  <div class="stat-card"><span>Open Bugs</span><strong>{{ open_count }}</strong><small>Needs attention</small></div>
+  <div class="stat-card"><span>Resolved Bugs</span><strong>{{ resolved_count }}</strong><small>Successfully fixed</small></div>
+  <div class="stat-card"><span>Average Fix Time</span><strong>{{ average_fix_time }} <small>days</small></strong><small>For resolved bugs</small></div>
+</section>
+<section class="panel">
+  <div class="section-title"><h2>Open Bugs by Severity</h2><a href="{{ url_for('bugs') }}">View all →</a></div>
+  <div class="severity-grid">
+    {% for level, count in severity_counts.items() %}
+      <div class="severity-item"><span class="dot {{ level|lower }}"></span><span>{{ level }}</span><b>{{ count }}</b></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="panel">
+  <div class="section-title"><h2>Recently Added Bugs</h2><a href="{{ url_for('bugs') }}">See all →</a></div>
+  {% if recent_bugs %}
+  <div class="table-wrap"><table><thead><tr><th>Bug</th><th>Owner</th><th>Severity</th><th>Status</th></tr></thead><tbody>
+  {% for bug in recent_bugs %}
+  <tr><td><b>{{ bug.title }}</b><small class="subline">#{{ bug.id }} · {{ bug.created_at }}</small></td><td>{{ bug.owner }}</td><td><span class="pill {{ bug.severity|lower }}">{{ bug.severity }}</span></td><td><span class="pill status">{{ bug.status }}</span></td></tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No bugs added yet. Select “Add New Bug” to create your first bug.</p>{% endif %}
+</section>
+{% endblock %}

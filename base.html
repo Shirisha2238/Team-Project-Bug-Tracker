@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bug Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('logged_in') %}
+<header class="topbar">
+  <a class="brand" href="{{ url_for('dashboard') }}">🐞 Bug Tracker</a>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('bugs') }}">All Bugs</a>
+    <a href="{{ url_for('add_bug') }}">Add Bug</a>
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+</header>
+{% endif %}
+<main class="{% if not session.get('logged_in') %}auth-main{% else %}container{% endif %}">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Team Project Bug Tracker · Python Hackathon A.Y. 2026–27</footer>
+</body>
+</html>

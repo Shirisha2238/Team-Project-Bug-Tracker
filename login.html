@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login | Bug Tracker{% endblock %}
+{% block content %}
+<section class="login-card">
+  <div class="bug-icon">🐞</div>
+  <h1>Welcome Back</h1>
+  <p class="muted">Sign in to manage and track project bugs.</p>
+  <form method="POST">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Enter username" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter password" required>
+    <button class="btn full" type="submit">Login</button>
+  </form>
+  <p class="demo">Demo username: <b>admin</b><br>Demo password: <b>admin123</b></p>
+</section>
+{% endblock %}

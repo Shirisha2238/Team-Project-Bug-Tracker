@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}All Bugs | Bug Tracker{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">ISSUE MANAGEMENT</p><h1>All Bugs</h1><p class="muted">Search and update your project issues.</p></div><a class="btn" href="{{ url_for('add_bug') }}">＋ Add Bug</a></div>
+<form class="filter-bar" method="GET">
+  <input name="owner" value="{{ owner }}" placeholder="Filter by owner">
+  <select name="severity"><option value="">All severities</option>{% for s in ['Critical','High','Medium','Low'] %}<option value="{{ s }}" {% if severity==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <select name="status"><option value="">All statuses</option>{% for s in ['Open','In Progress','Resolved'] %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">Apply Filters</button><a class="btn light" href="{{ url_for('bugs') }}">Clear</a>
+</form>
+<section class="panel">
+{% if bugs %}
+<div class="table-wrap"><table><thead><tr><th>Bug Details</th><th>Owner</th><th>Severity</th><th>Created</th><th>Update Status</th><th>Action</th></tr></thead><tbody>
+{% for bug in bugs %}
+<tr>
+<td><b>{{ bug.title }}</b><small class="subline">{{ bug.description or 'No description' }}</small></td>
+<td>{{ bug.owner }}</td><td><span class="pill {{ bug.severity|lower }}">{{ bug.severity }}</span></td><td>{{ bug.created_at }}</td>
+<td><form class="inline-form" method="POST" action="{{ url_for('update_status', bug_id=bug.id) }}"><select name="status">{% for s in ['Open','In Progress','Resolved'] %}<option value="{{ s }}" {% if bug.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="small-btn">Save</button></form></td>
+<td><form method="POST" action="{{ url_for('delete_bug', bug_id=bug.id) }}" onsubmit="return confirm('Delete this bug?')"><button class="delete-btn">Delete</button></form></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p class="empty">No matching bugs found.</p>{% endif %}
+</section>
+{% endblock %}
